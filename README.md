@@ -184,7 +184,7 @@ A `primary` failure with no sync progress being logged is the real fault case �
 
 The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')` — with the address index excluded.
 
-- **Excluded:** the RocksDB index directories and the lock file. These are derived from the chain and can be very large.
+- **Excluded:** the RocksDB index directories and the lock file, which are derived from the chain and can be very large, and any `*.unparseable-*` copy the SDK sets aside of a config file it could not parse.
 - **Included:** `fulcrum.conf`, `banner.txt`, and `store.json`.
 
 **A restore therefore rebuilds the index from scratch**, which takes as long as the original build did and needs Bitcoin present and synced first. What comes back is the configuration, not the work. Restore init treats the rebuild as a reindex does: `db_mem` goes back to the seeded value if it is exactly the lowered one, and `syncNotified` is cleared, so the rebuild is notified as a first run.
