@@ -9,6 +9,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   // off the box the TLS one is all there is.
   const electrumOrigin = await multiHost.bindPort(electrumPort, {
     protocol: null,
+    transport: 'tcp',
     addSsl: {
       preferredExternalPort: 50002,
       alpn: null,
